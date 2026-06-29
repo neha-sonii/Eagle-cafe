@@ -1,36 +1,39 @@
-# [Project name]
+# Eagle Cafe Bar
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A single-page conversion website for Eagle Cafe Bar — a bar, grill, and café at Bonanza Square, Benalmádena Costa, Spain. Goal: get tourists and locals to walk in, book a table, or call.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/eagle-cafe-bar run dev` — run the website (port assigned by workflow)
+- `pnpm --filter @workspace/eagle-cafe-bar run typecheck` — typecheck the frontend
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React + Vite + Tailwind CSS v4
+- Animation: Framer Motion
+- Icons: Lucide React
+- Fonts: Fraunces (display), Inter (body), Cormorant (accent) via Google Fonts
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/eagle-cafe-bar/src/pages/Home.tsx` — single-page entry point
+- `artifacts/eagle-cafe-bar/src/components/` — section components (Hero, VibeSection, MenuSection, ReviewsSection, VisitSection, Footer, Navbar, EagleLogo)
+- `artifacts/eagle-cafe-bar/src/index.css` — design tokens and global styles
+- `attached_assets/` — real photo assets used via `@assets` Vite alias
+
+## Design Identity
+
+- Palette: #0D1B2A (navy), #F4A822 (gold), #FDFAF3 (limestone), #2E6B3E (olive), #7B3F1E (terracotta)
+- Eagle SVG watermark appears once (hero only) at ~8% opacity
+- Sticky navbar fades in on scroll
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Frontend-only (no backend, no API) — all content is static
+- `@assets` Vite alias maps to `../../attached_assets/` for photo imports
+- framer-motion Variants are typed with `import { type Variants }` to avoid TS inference errors on `ease`
+- EagleLogo decorative instances carry `aria-hidden="true"`
 
 ## User preferences
 
@@ -38,8 +41,5 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- `ease` string values in framer-motion variant objects must be typed using `Variants` from framer-motion to avoid TS errors
+- Real menu data from attached photo assets is hardcoded in MenuSection.tsx

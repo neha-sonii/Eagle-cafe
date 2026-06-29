@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Eagle Cafe Bar"
+version = "1.0.0"
+id = "artifacts/eagle-cafe-bar"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25087
+
+[services.development]
+run = "pnpm --filter @workspace/eagle-cafe-bar run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/eagle-cafe-bar", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/eagle-cafe-bar/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25087"
+BASE_PATH = "/"
