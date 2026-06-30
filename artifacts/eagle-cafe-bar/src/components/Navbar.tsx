@@ -39,7 +39,7 @@ export function Navbar() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'bg-navy/95 backdrop-blur-md border-b border-white/10 py-3 shadow-lg' : 'bg-transparent py-5'
+          isScrolled ? 'bg-navy/95 backdrop-blur-md border-b border-white/10 py-3 shadow-lg' : 'bg-transparent py-3 md:py-5'
         }`}
       >
         <div className="container mx-auto px-4 max-w-7xl flex items-center justify-between">

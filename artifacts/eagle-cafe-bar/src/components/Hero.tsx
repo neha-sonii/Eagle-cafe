@@ -36,7 +36,7 @@ export function Hero() {
           alt="Eagle Cafe Bar Terrace" 
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/40 to-navy/20"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/65 to-navy/40"></div>
       </div>
 
       {/* Very faint background logo */}
@@ -53,14 +53,14 @@ export function Hero() {
         >
           <motion.h1 
             variants={itemVariants}
-            className="font-display text-6xl md:text-7xl lg:text-[90px] font-bold text-limestone leading-[1.1] mb-6 tracking-tight"
+            className="font-display text-[2.75rem] leading-[1.1] sm:text-6xl md:text-7xl lg:text-[90px] font-bold text-white mb-6 tracking-tight drop-shadow-[0_2px_24px_rgba(0,0,0,0.7)]"
           >
             Your Spot in<br />Bonanza Square.
           </motion.h1>
           
           <motion.p 
             variants={itemVariants}
-            className="font-serif italic text-2xl md:text-3xl text-gold mb-12 max-w-2xl mx-auto tracking-wide drop-shadow-sm"
+            className="font-serif italic text-lg sm:text-xl md:text-3xl text-gold mb-10 md:mb-12 max-w-2xl mx-auto tracking-wide drop-shadow-[0_1px_12px_rgba(0,0,0,0.8)] px-2"
           >
             Great food, great company, on Benalmádena's sunniest terrace.
           </motion.p>

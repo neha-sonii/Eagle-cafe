@@ -12,7 +12,7 @@ export function AboutSection() {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-navy text-limestone overflow-hidden">
+    <section className="py-16 md:py-32 bg-navy text-limestone overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
           
@@ -50,18 +50,18 @@ export function AboutSection() {
               Our Story
             </span>
             
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8">
+            <h2 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 md:mb-8">
               A little place that leaves a big impression
             </h2>
             
-            <div className="font-sans text-limestone/70 text-lg leading-relaxed space-y-6 mb-10">
+            <div className="font-sans text-limestone/70 text-base md:text-lg leading-relaxed space-y-4 md:space-y-6 mb-8 md:mb-10">
               <p>
                 Eagle Cafe Bar started as a simple idea — great food, brilliant coffee, and a sunny terrace where people actually want to stay. Tucked into the heart of Bonanza Square in Benalmádena Costa, we've become the place holiday-makers return to every morning, and the spot locals call their own.
               </p>
               <p>
                 We keep it honest: everything made fresh, nothing rushed, and staff who'll remember your name by Tuesday.
               </p>
-              <p className="font-serif italic text-2xl text-limestone/90 pt-4 border-t border-white/10">
+              <p className="font-serif italic text-xl md:text-2xl text-limestone/90 pt-4 border-t border-white/10">
                 Come for breakfast, stay for lunch, leave happy. We've been doing this one table at a time since day one.
               </p>
             </div>

@@ -55,15 +55,15 @@ const specials = [
 
 export function SpecialsSection() {
   return (
-    <section className="py-24 md:py-32 bg-limestone text-navy relative overflow-hidden">
+    <section className="py-16 md:py-32 bg-limestone text-navy relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
         
-        <div className="text-center mb-16 md:mb-24">
+        <div className="text-center mb-12 md:mb-24">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="font-display text-4xl md:text-6xl font-bold mb-6 tracking-tight"
+            className="font-display text-3xl md:text-6xl font-bold mb-4 md:mb-6 tracking-tight"
           >
             Chef's Specials
           </motion.h2>
@@ -72,7 +72,7 @@ export function SpecialsSection() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="font-serif italic text-xl md:text-2xl text-terracotta max-w-2xl mx-auto"
+            className="font-serif italic text-base md:text-2xl text-terracotta max-w-2xl mx-auto"
           >
             The dishes worth crossing the square for
           </motion.p>

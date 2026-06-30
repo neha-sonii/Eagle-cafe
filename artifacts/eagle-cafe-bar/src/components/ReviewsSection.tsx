@@ -23,7 +23,7 @@ const reviews = [
 
 export function ReviewsSection() {
   return (
-    <section className="py-24 md:py-32 bg-limestone relative z-10 overflow-hidden">
+    <section className="py-16 md:py-32 bg-limestone relative z-10 overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-8">
           <div className="max-w-2xl">
@@ -31,7 +31,7 @@ export function ReviewsSection() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-navy mb-6 tracking-tight"
+              className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-navy mb-4 tracking-tight"
             >
               Don't take our word for it
             </motion.h2>
@@ -66,7 +66,7 @@ export function ReviewsSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: i * 0.15, duration: 0.7, ease: "easeOut" }}
-              className="min-w-[85vw] md:min-w-[400px] flex-shrink-0 snap-start bg-limestone p-8 md:p-12 border border-navy/10 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative"
+              className="min-w-[88vw] sm:min-w-[85vw] md:min-w-[400px] flex-shrink-0 snap-start bg-white/60 p-6 md:p-12 border border-navy/10 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative"
             >
               <div className="absolute top-0 left-8 w-12 h-1 bg-olive"></div>
               <div className="flex gap-1 mb-8 text-gold">
@@ -74,7 +74,7 @@ export function ReviewsSection() {
                   <Star key={idx} className="w-5 h-5 fill-current" />
                 ))}
               </div>
-              <p className="font-serif text-2xl text-navy leading-relaxed mb-10">
+              <p className="font-serif text-lg md:text-2xl text-navy leading-relaxed mb-8 md:mb-10">
                 "{review.text}"
               </p>
               <div className="font-sans text-sm font-bold tracking-widest uppercase text-navy/50">

@@ -17,14 +17,14 @@ export function VibeSection() {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-limestone border-y border-navy/5 relative z-10">
+    <section className="py-16 md:py-32 bg-limestone border-y border-navy/5 relative z-10">
       <div className="container mx-auto px-4 max-w-6xl">
         <motion.div 
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-12"
+          className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12"
         >
           {/* Pillar 1 */}
           <motion.div variants={item} className="flex flex-col items-center text-center">

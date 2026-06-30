@@ -97,7 +97,7 @@ export default function MenuPage() {
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-display text-5xl md:text-7xl font-bold text-limestone mb-4 tracking-tight"
+            className="font-display text-4xl md:text-7xl font-bold text-limestone mb-3 md:mb-4 tracking-tight"
           >
             Our Menu
           </motion.h1>
@@ -105,7 +105,7 @@ export default function MenuPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="font-serif italic text-2xl text-gold"
+            className="font-serif italic text-lg md:text-2xl text-gold"
           >
             Fresh, honest, and made to order
           </motion.p>
@@ -147,9 +147,9 @@ export default function MenuPage() {
                 />
                 <div className="absolute inset-0 bg-navy/30"></div>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
-                  <h2 className="font-display text-4xl md:text-5xl font-bold text-limestone mb-2">{category.label}</h2>
+                  <h2 className="font-display text-3xl md:text-5xl font-bold text-limestone mb-2">{category.label}</h2>
                   {category.note && (
-                    <span className="font-serif italic text-xl text-gold">{category.note}</span>
+                    <span className="font-serif italic text-base md:text-xl text-gold">{category.note}</span>
                   )}
                 </div>
               </div>
