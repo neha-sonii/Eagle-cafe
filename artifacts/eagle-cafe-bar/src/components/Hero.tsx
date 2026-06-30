@@ -55,14 +55,14 @@ export function Hero() {
             variants={itemVariants}
             className="font-display text-6xl md:text-7xl lg:text-[90px] font-bold text-limestone leading-[1.1] mb-6 tracking-tight"
           >
-            Sun. Food.<br />Bonanza Square.
+            Your Spot in<br />Bonanza Square.
           </motion.h1>
           
           <motion.p 
             variants={itemVariants}
             className="font-serif italic text-2xl md:text-3xl text-gold mb-12 max-w-2xl mx-auto tracking-wide drop-shadow-sm"
           >
-            Bar &middot; Grill &middot; Café &mdash; Benalmádena Costa
+            Great food, great company, on Benalmádena's sunniest terrace.
           </motion.p>
 
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16 w-full sm:w-auto">
