@@ -5,11 +5,11 @@ import { Star } from 'lucide-react';
 const reviews = [
   {
     name: "Sarah M.",
-    text: "Absolutely loved this place. The full English was perfect and the terrace is gorgeous in the morning sun. Came back three times during our holiday!",
+    text: "Absolutely loved this place. The full English was perfect and the terrace is gorgeous in the morning sun. Came back three times during our holiday.",
   },
   {
     name: "James T.",
-    text: "Best burger we had in Benalmádena. Staff were brilliant — so friendly and remembered our order the next day. Highly recommend.",
+    text: "Best burger we had in Benalmádena. Staff were brilliant and remembered our order the next day. Highly recommend.",
   },
   {
     name: "Lisa & Dave",
@@ -17,65 +17,77 @@ const reviews = [
   },
   {
     name: "Mark R.",
-    text: "Great food, great value, great atmosphere. The terrace is lovely. We'll be back next year without a doubt.",
+    text: "Great food, great value, great atmosphere. The terrace is lovely and the staff make you feel so welcome. We'll be back next year.",
   }
 ];
 
 export function ReviewsSection() {
   return (
-    <section className="py-24 bg-[#FDFAF3] border-t border-[#0D1B2A]/5 relative z-10">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="font-display text-4xl md:text-5xl font-bold text-[#0D1B2A] mb-4"
-          >
-            Don't take our word for it
-          </motion.h2>
-          <motion.p 
+    <section className="py-24 md:py-32 bg-limestone relative z-10 overflow-hidden">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-8">
+          <div className="max-w-2xl">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-navy mb-6 tracking-tight"
+            >
+              Don't take our word for it
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="font-serif italic text-xl text-navy/70"
+            >
+              100% of visitors recommend Eagle Cafe Bar on Google
+            </motion.p>
+          </div>
+          <motion.div 
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="font-sans text-lg text-[#0D1B2A]/70 max-w-2xl mx-auto"
+            className="hidden md:block text-right"
           >
-            100% of visitors recommend Eagle Cafe Bar on Google
-          </motion.p>
+            <p className="font-sans font-semibold text-terracotta tracking-widest uppercase text-sm">
+              64 reviews &middot; 5.0 Stars
+            </p>
+          </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-12">
+        {/* Horizontal Carousel */}
+        <div className="flex overflow-x-auto pb-12 snap-x snap-mandatory hide-scrollbar -mx-4 px-4 md:mx-0 md:px-0 gap-6 md:gap-8">
           {reviews.map((review, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
+              initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6, ease: "easeOut" }}
-              className="bg-[#FDFAF3] p-8 border-l-4 border-[#2E6B3E] rounded-r-xl border-y border-r border-[#0D1B2A]/5"
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: i * 0.15, duration: 0.7, ease: "easeOut" }}
+              className="min-w-[85vw] md:min-w-[400px] flex-shrink-0 snap-start bg-limestone p-8 md:p-12 border border-navy/10 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative"
             >
-              <div className="flex gap-1 mb-4 text-[#F4A822]">
-                <Star className="w-4 h-4 fill-current" />
-                <Star className="w-4 h-4 fill-current" />
-                <Star className="w-4 h-4 fill-current" />
-                <Star className="w-4 h-4 fill-current" />
-                <Star className="w-4 h-4 fill-current" />
+              <div className="absolute top-0 left-8 w-12 h-1 bg-olive"></div>
+              <div className="flex gap-1 mb-8 text-gold">
+                {[...Array(5)].map((_, idx) => (
+                  <Star key={idx} className="w-5 h-5 fill-current" />
+                ))}
               </div>
-              <p className="font-sans text-[#0D1B2A]/80 text-lg leading-relaxed mb-6 font-medium">
+              <p className="font-serif text-2xl text-navy leading-relaxed mb-10">
                 "{review.text}"
               </p>
-              <div className="font-sans font-bold text-[#0D1B2A]">
+              <div className="font-sans text-sm font-bold tracking-widest uppercase text-navy/50">
                 &mdash; {review.name}
               </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="text-center">
-          <p className="font-serif italic text-lg text-[#7B3F1E]">
-            64 reviews. Not one complaint.
-          </p>
+        <div className="md:hidden text-center mt-4">
+            <p className="font-sans font-semibold text-terracotta tracking-widest uppercase text-sm">
+              64 reviews &middot; Not one complaint
+            </p>
         </div>
       </div>
     </section>

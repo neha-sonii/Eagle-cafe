@@ -1,9 +1,10 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { EagleLogo } from '@/components/EagleLogo';
-import { Button } from '@/components/ui/button';
+import { motion, type Variants } from 'framer-motion';
+import { Link } from 'wouter';
 import { Star } from 'lucide-react';
-import heroImg from '@assets/657508892_1509300037745893_2982270782658547809_n_1782749001266.jpg';
+import { Button } from '@/components/ui/button';
+import { EagleLogo } from '@/components/EagleLogo';
+import heroImg from '@/assets/hero.jpg';
 
 export function Hero() {
   const scrollToVisit = () => {
@@ -13,69 +14,84 @@ export function Hero() {
     }
   };
 
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2, delayChildren: 0.3 }
+    }
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+  };
+
   return (
-    <section className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-center items-center bg-[#FDFAF3]">
-      {/* Background with overlay */}
+    <section className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-center items-center bg-navy">
+      {/* Background Image & Cinematic Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
           src={heroImg} 
-          alt="Delicious wrap at Eagle Cafe Bar" 
-          className="w-full h-full object-cover"
+          alt="Eagle Cafe Bar Terrace" 
+          className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0D1B2A]/70 via-[#0D1B2A]/50 to-[#FDFAF3]"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/40 to-navy/20"></div>
       </div>
 
-      {/* Large Watermark Logo */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 opacity-10 mix-blend-overlay w-[600px] h-[600px] pointer-events-none">
-        <EagleLogo className="w-full h-full text-[#F4A822]" aria-hidden="true" />
+      {/* Very faint background logo */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 opacity-[0.06] mix-blend-overlay w-[80vw] max-w-[800px] pointer-events-none">
+        <EagleLogo variant="light" hideText className="w-full h-full text-limestone" />
       </div>
 
-      <div className="container relative z-10 px-4 max-w-4xl text-center">
+      <div className="container relative z-10 px-4 max-w-5xl text-center mt-20 md:mt-0">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          variants={containerVariants}
+          initial="hidden"
+          animate="show"
+          className="flex flex-col items-center"
         >
-          <h1 className="font-display text-5xl md:text-7xl lg:text-[80px] font-bold text-[#FDFAF3] leading-tight mb-6">
+          <motion.h1 
+            variants={itemVariants}
+            className="font-display text-6xl md:text-7xl lg:text-[90px] font-bold text-limestone leading-[1.1] mb-6 tracking-tight"
+          >
             Sun. Food.<br />Bonanza Square.
-          </h1>
+          </motion.h1>
           
-          <p className="font-serif italic text-2xl md:text-3xl text-[#F4A822] mb-10 max-w-2xl mx-auto drop-shadow-md">
-            Bar &middot; Grill &middot; Café &mdash; Benalmádena Costa, Spain
-          </p>
+          <motion.p 
+            variants={itemVariants}
+            className="font-serif italic text-2xl md:text-3xl text-gold mb-12 max-w-2xl mx-auto tracking-wide drop-shadow-sm"
+          >
+            Bar &middot; Grill &middot; Café &mdash; Benalmádena Costa
+          </motion.p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-            <Button 
-              size="lg" 
-              onClick={scrollToVisit}
-              className="bg-[#F4A822] text-[#0D1B2A] hover:bg-[#F4A822]/90 font-bold text-lg px-8 rounded-full h-14 w-full sm:w-auto shadow-lg shadow-black/20 transition-transform hover:scale-105"
+          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16 w-full sm:w-auto">
+            <Link 
+              href="/menu" 
+              className="bg-gold text-navy hover:bg-gold/90 font-bold text-sm tracking-widest uppercase px-10 rounded-full h-14 flex items-center justify-center w-full sm:w-auto shadow-xl transition-all hover:scale-105"
             >
-              Find Us on the Terrace &rarr;
-            </Button>
+              Explore Our Menu
+            </Link>
             <Button 
               size="lg" 
               variant="outline"
-              asChild
-              className="border-2 border-[#FDFAF3] bg-transparent text-[#FDFAF3] hover:bg-[#FDFAF3] hover:text-[#0D1B2A] font-bold text-lg px-8 rounded-full h-14 w-full sm:w-auto transition-colors"
+              onClick={scrollToVisit}
+              className="border-2 border-limestone/30 bg-limestone/10 backdrop-blur-sm text-limestone hover:bg-limestone hover:text-navy font-bold text-sm tracking-widest uppercase px-10 rounded-full h-14 w-full sm:w-auto transition-all"
             >
-              <a href="tel:+34722645666">Call to Book</a>
+              Find Us
             </Button>
-          </div>
+          </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6, duration: 1 }}
-            className="inline-flex items-center gap-2 bg-[#2E6B3E]/90 backdrop-blur px-5 py-2.5 rounded-full border border-white/10 shadow-xl"
+            variants={itemVariants}
+            className="inline-flex items-center gap-3 bg-navy/40 backdrop-blur-md px-6 py-3 rounded-full border border-white/10 shadow-2xl"
           >
-            <div className="flex text-[#F4A822]">
-              <Star className="w-4 h-4 fill-current" />
-              <Star className="w-4 h-4 fill-current" />
-              <Star className="w-4 h-4 fill-current" />
-              <Star className="w-4 h-4 fill-current" />
-              <Star className="w-4 h-4 fill-current" />
+            <div className="flex text-gold">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-4 h-4 fill-current" />
+              ))}
             </div>
-            <span className="text-sm font-medium text-[#FDFAF3] font-sans">
+            <span className="text-xs tracking-wider uppercase font-semibold text-limestone font-sans">
               100% recommended &middot; 64 Google reviews
             </span>
           </motion.div>
@@ -85,11 +101,11 @@ export function Hero() {
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-[#FDFAF3]/60"
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-limestone/50"
       >
-        <span className="text-xs uppercase tracking-widest font-semibold mb-2">Scroll</span>
-        <div className="w-px h-12 bg-gradient-to-b from-current to-transparent"></div>
+        <span className="text-[10px] uppercase tracking-[0.3em] font-semibold mb-4">Scroll</span>
+        <div className="w-px h-16 bg-gradient-to-b from-current to-transparent"></div>
       </motion.div>
     </section>
   );

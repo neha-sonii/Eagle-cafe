@@ -2,24 +2,107 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { MapPin, Clock, Phone, Mail } from 'lucide-react';
-import { EagleLogo } from '@/components/EagleLogo';
 
 export function VisitSection() {
   return (
-    <section id="visit" className="bg-[#0D1B2A] text-[#FDFAF3] py-24 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] opacity-[0.03] pointer-events-none translate-x-1/3 -translate-y-1/3 rotate-12">
-        <EagleLogo className="w-full h-full text-[#F4A822]" aria-hidden="true" />
-      </div>
-
-      <div className="container mx-auto px-4 max-w-6xl relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <section id="visit" className="bg-limestone text-navy py-24 md:py-32 relative border-t border-navy/5">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="order-2 lg:order-1"
+          >
+            <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 tracking-tight">
+              We're at the heart of Bonanza Square
+            </h2>
+            
+            <p className="font-serif italic text-xl text-terracotta mb-12">
+              Drop by for breakfast, stay for lunch. The terrace is waiting.
+            </p>
+
+            <div className="space-y-10 mb-12">
+              <div className="flex items-start gap-6 group">
+                <div className="bg-navy/5 p-4 rounded-full text-gold group-hover:bg-gold group-hover:text-navy transition-colors">
+                  <MapPin className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-display font-bold text-xl mb-2">Address</h4>
+                  <p className="font-sans text-navy/70 leading-relaxed">Nuevo Plaza Bonanza, Avenida Gamonal<br />Benalmádena Costa 29630</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-6 group">
+                <div className="bg-navy/5 p-4 rounded-full text-gold group-hover:bg-gold group-hover:text-navy transition-colors">
+                  <Clock className="w-6 h-6" />
+                </div>
+                <div className="w-full">
+                  <h4 className="font-display font-bold text-xl mb-4">Hours</h4>
+                  <div className="grid grid-cols-2 gap-y-3 gap-x-8 text-sm font-sans max-w-sm">
+                    <div className="text-navy/70">Tuesday</div>
+                    <div className="font-medium text-navy text-right">9:00 – 17:00</div>
+                    
+                    <div className="text-terracotta font-semibold">Wednesday</div>
+                    <div className="text-terracotta font-semibold text-right">Closed</div>
+                    
+                    <div className="text-navy/70">Thursday</div>
+                    <div className="font-medium text-navy text-right">9:00 – 17:00</div>
+                    
+                    <div className="text-navy/70">Friday</div>
+                    <div className="font-medium text-navy text-right">9:00 – 17:00</div>
+                    
+                    <div className="text-navy/70">Saturday</div>
+                    <div className="font-medium text-navy text-right">9:00 – 17:00</div>
+                    
+                    <div className="text-navy/70">Sunday</div>
+                    <div className="font-medium text-navy text-right">9:00 – 17:00</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-6 group">
+                <div className="bg-navy/5 p-4 rounded-full text-gold group-hover:bg-gold group-hover:text-navy transition-colors">
+                  <Phone className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-display font-bold text-xl mb-2">Phone</h4>
+                  <p className="font-sans text-navy/70">+34 722 64 56 66</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button 
+                asChild
+                className="bg-navy text-limestone hover:bg-navy/90 font-bold uppercase tracking-widest text-sm rounded-full h-14 px-8"
+              >
+                <a href="https://maps.google.com/?q=Nuevo+Plaza+Bonanza+Benalmadena+Costa" target="_blank" rel="noopener noreferrer">
+                  Get Directions
+                </a>
+              </Button>
+              <Button 
+                variant="outline"
+                asChild
+                className="border-2 border-navy text-navy hover:bg-navy hover:text-limestone font-bold uppercase tracking-widest text-sm rounded-full h-14 px-8"
+              >
+                <a href="tel:+34722645666">Call Us Now</a>
+              </Button>
+            </div>
+            
+            <p className="mt-8 text-sm text-navy/40 font-serif italic">
+              Walk-ins always welcome. No fuss.
+            </p>
+          </motion.div>
+
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="w-full h-[400px] lg:h-[600px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/5 bg-white/5"
+            transition={{ duration: 0.8 }}
+            className="order-1 lg:order-2 w-full h-[400px] lg:h-[700px] rounded-3xl overflow-hidden shadow-2xl relative bg-navy/5"
           >
             <iframe 
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3202.8354924716766!2d-4.529881884715878!3d36.59600108044738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd72e27d353982cd%3A0xb3db0a68d4f40d!2sEagle%20Cafe%20Bar!5e0!3m2!1sen!2suk!4v1650000000000!5m2!1sen!2suk" 
@@ -30,94 +113,6 @@ export function VisitSection() {
               referrerPolicy="no-referrer-when-downgrade"
               title="Eagle Cafe Bar Location"
             ></iframe>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-[#FDFAF3]">
-              We're at the heart of Bonanza Square
-            </h2>
-            
-            <p className="font-sans text-lg text-white/70 mb-10">
-              Drop by for breakfast, stay for lunch. The terrace is waiting.
-            </p>
-
-            <div className="space-y-6 mb-12">
-              <div className="flex items-start gap-4">
-                <div className="mt-1 bg-[#2E6B3E]/20 p-2 rounded-full text-[#2E6B3E]">
-                  <MapPin className="w-5 h-5 text-[#2E6B3E] drop-shadow-md" style={{ color: '#F4A822' }}/>
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg mb-1">Address</h4>
-                  <p className="text-white/70">Nuevo Plaza Bonanza, Avenida Gamonal<br />Benalmádena Costa 29630</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="mt-1 bg-[#2E6B3E]/20 p-2 rounded-full">
-                  <Clock className="w-5 h-5 text-[#F4A822]" />
-                </div>
-                <div className="w-full">
-                  <h4 className="font-bold text-lg mb-2">Hours</h4>
-                  <div className="grid grid-cols-2 gap-2 text-sm max-w-xs">
-                    <div className="text-white/70">Tuesday</div>
-                    <div className="font-mono text-white/90 text-right">9:00 – 17:00</div>
-                    <div className="text-[#F4A822] font-semibold">Wednesday</div>
-                    <div className="text-[#F4A822] font-semibold text-right">Closed</div>
-                    <div className="text-white/70">Thursday – Sunday</div>
-                    <div className="font-mono text-white/90 text-right">9:00 – 17:00</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="mt-1 bg-[#2E6B3E]/20 p-2 rounded-full">
-                  <Phone className="w-5 h-5 text-[#F4A822]" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg mb-1">Phone</h4>
-                  <p className="text-white/70">+34 722 64 56 66</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="mt-1 bg-[#2E6B3E]/20 p-2 rounded-full">
-                  <Mail className="w-5 h-5 text-[#F4A822]" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg mb-1">Email</h4>
-                  <p className="text-white/70">Theeaglebar1@gmail.com</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button 
-                size="lg"
-                asChild
-                className="bg-[#F4A822] text-[#0D1B2A] hover:bg-[#F4A822]/90 font-bold text-lg rounded-full h-14"
-              >
-                <a href="https://maps.google.com/?q=Nuevo+Plaza+Bonanza+Benalmadena+Costa" target="_blank" rel="noopener noreferrer">
-                  Get Directions
-                </a>
-              </Button>
-              <Button 
-                size="lg"
-                variant="outline"
-                asChild
-                className="border-2 border-white/20 bg-transparent text-[#FDFAF3] hover:bg-white/10 hover:text-white font-bold text-lg rounded-full h-14"
-              >
-                <a href="tel:+34722645666">Call Us Now</a>
-              </Button>
-            </div>
-            
-            <p className="mt-6 text-sm text-white/40 italic">
-              Walk-ins always welcome. No fuss.
-            </p>
           </motion.div>
 
         </div>

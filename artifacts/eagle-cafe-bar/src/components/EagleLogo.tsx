@@ -1,15 +1,34 @@
 import React from 'react';
+import { cn } from '@/lib/utils';
 
-export function EagleLogo({ className, 'aria-hidden': ariaHidden }: { className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }) {
+interface EagleLogoProps {
+  variant?: 'light' | 'dark';
+  className?: string;
+  hideText?: boolean;
+}
+
+export function EagleLogo({ variant = 'dark', className, hideText = false }: EagleLogoProps) {
+  const textColor = variant === 'light' ? 'text-limestone' : 'text-navy';
+  const iconColor = variant === 'light' ? 'text-gold' : 'text-navy';
+
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 100 100"
-      fill="currentColor"
-      className={className}
-      aria-hidden={ariaHidden}
-    >
-      <path d="M49.9 14.1c-1.3 0-2.8.3-4.2.8-21.5 8.1-41.5 28-41.5 28s12.5-9.3 26.2-12.8c-2 8.7-6.5 22.2-6.5 22.2s12.6-9.7 20.3-21c.8-1.2 2.6-1.5 3.9-.7 6 3.6 13.8 8.8 19.3 13.4 5.2 4.4 12.3 11 12.3 11s-4.2-13.6-7.8-22c15.2 5.5 24.3 12.8 24.3 12.8s-20.2-20-41.5-28c-1.6-.6-3.2-.9-4.8-.9z" />
-    </svg>
+    <div className={cn("flex items-center gap-3", className)}>
+      <svg 
+        viewBox="0 0 100 100" 
+        fill="none" 
+        xmlns="http://www.w3.org/2000/svg" 
+        className={cn("w-8 h-8", iconColor)}
+        aria-hidden="true"
+      >
+        <path d="M50 5C45 15 25 35 5 45C25 50 35 65 40 90C40 90 50 60 95 45C75 35 55 15 50 5Z" fill="currentColor" />
+        <path d="M50 25C40 40 25 50 15 55C30 55 45 65 50 90C55 65 70 55 85 55C75 50 60 40 50 25Z" fill="currentColor" opacity="0.3" />
+      </svg>
+      {!hideText && (
+        <div className={cn("flex flex-col justify-center", textColor)}>
+          <span className="font-display font-bold leading-none text-2xl tracking-tight uppercase">Eagle</span>
+          <span className="font-display font-medium leading-none text-[0.6rem] tracking-[0.25em] uppercase mt-1">Cafe Bar</span>
+        </div>
+      )}
+    </div>
   );
 }

@@ -1,22 +1,26 @@
 import React from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
+import { SpecialsSection } from '@/components/SpecialsSection';
 import { VibeSection } from '@/components/VibeSection';
-import { MenuSection } from '@/components/MenuSection';
 import { ReviewsSection } from '@/components/ReviewsSection';
+import { AboutSection } from '@/components/AboutSection';
+import { GallerySection } from '@/components/GallerySection';
 import { VisitSection } from '@/components/VisitSection';
 import { Footer } from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="w-full bg-[#FDFAF3] min-h-screen">
+    <div className="w-full bg-limestone min-h-screen font-sans text-navy">
       <Navbar />
       <Hero />
+      <SpecialsSection />
       <VibeSection />
-      <MenuSection />
       <ReviewsSection />
+      <AboutSection />
+      <GallerySection />
       <VisitSection />
       <Footer />
-    </main>
+    </div>
   );
 }
