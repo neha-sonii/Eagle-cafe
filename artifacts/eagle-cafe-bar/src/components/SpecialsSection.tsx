@@ -78,8 +78,8 @@ export function SpecialsSection() {
           </motion.p>
         </div>
 
-        {/* Mobile Horizontal Scroll / Desktop Grid */}
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 overflow-x-auto md:overflow-visible pb-8 md:pb-0 snap-x snap-mandatory hide-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
+        {/* 2-col grid on mobile, 3-col on desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-10">
           {specials.map((dish, i) => (
             <motion.div
               key={dish.id}
@@ -87,9 +87,9 @@ export function SpecialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: i * 0.1, duration: 0.6 }}
-              className="min-w-[85vw] md:min-w-0 flex-shrink-0 snap-center group cursor-pointer"
+              className="group cursor-pointer"
             >
-              <div className="relative overflow-hidden rounded-2xl aspect-[4/3] mb-6 bg-navy/5">
+              <div className="relative overflow-hidden rounded-xl md:rounded-2xl aspect-[4/3] mb-3 md:mb-6 bg-navy/5">
                 <img 
                   src={dish.img} 
                   alt={dish.name} 
@@ -98,12 +98,12 @@ export function SpecialsSection() {
                 />
                 <div className="absolute inset-0 border border-black/5 rounded-2xl pointer-events-none"></div>
               </div>
-              <div className="px-2">
-                <div className="flex justify-between items-baseline mb-2 gap-4">
-                  <h3 className="font-display font-bold text-xl md:text-2xl leading-tight">{dish.name}</h3>
-                  <span className="font-mono font-medium text-gold text-lg">{dish.price}</span>
+              <div className="px-0.5 md:px-2">
+                <div className="flex justify-between items-baseline mb-1 md:mb-2 gap-2">
+                  <h3 className="font-display font-bold text-sm sm:text-base md:text-2xl leading-tight">{dish.name}</h3>
+                  <span className="font-mono font-medium text-gold text-sm md:text-lg whitespace-nowrap">{dish.price}</span>
                 </div>
-                <p className="font-sans text-navy/60 text-sm md:text-base leading-relaxed line-clamp-2">
+                <p className="font-sans text-navy/60 text-xs md:text-base leading-relaxed line-clamp-2 hidden sm:block">
                   {dish.desc}
                 </p>
               </div>

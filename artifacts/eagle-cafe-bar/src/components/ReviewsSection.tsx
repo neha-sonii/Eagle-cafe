@@ -25,7 +25,7 @@ export function ReviewsSection() {
   return (
     <section className="py-16 md:py-32 bg-limestone relative z-10 overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-20 gap-6">
           <div className="max-w-2xl">
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
@@ -57,24 +57,24 @@ export function ReviewsSection() {
           </motion.div>
         </div>
 
-        {/* Horizontal Carousel */}
-        <div className="flex overflow-x-auto pb-12 snap-x snap-mandatory hide-scrollbar -mx-4 px-4 md:mx-0 md:px-0 gap-6 md:gap-8">
+        {/* Vertical stack on mobile, 2-col grid on desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
           {reviews.map((review, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ delay: i * 0.15, duration: 0.7, ease: "easeOut" }}
-              className="min-w-[88vw] sm:min-w-[85vw] md:min-w-[400px] flex-shrink-0 snap-start bg-white/60 p-6 md:p-12 border border-navy/10 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative"
+              transition={{ delay: i * 0.1, duration: 0.6 }}
+              className="bg-white/60 p-6 md:p-10 border border-navy/10 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative"
             >
               <div className="absolute top-0 left-8 w-12 h-1 bg-olive"></div>
-              <div className="flex gap-1 mb-8 text-gold">
+              <div className="flex gap-1 mb-5 md:mb-8 text-gold">
                 {[...Array(5)].map((_, idx) => (
                   <Star key={idx} className="w-5 h-5 fill-current" />
                 ))}
               </div>
-              <p className="font-serif text-lg md:text-2xl text-navy leading-relaxed mb-8 md:mb-10">
+              <p className="font-serif text-base md:text-xl text-navy leading-relaxed mb-6 md:mb-8">
                 "{review.text}"
               </p>
               <div className="font-sans text-sm font-bold tracking-widest uppercase text-navy/50">

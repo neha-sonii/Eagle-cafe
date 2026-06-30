@@ -44,7 +44,7 @@ export function Hero() {
         <EagleLogo variant="light" hideText className="w-full h-full text-limestone" />
       </div>
 
-      <div className="container relative z-10 px-4 max-w-5xl text-center mt-20 md:mt-0">
+      <div className="container relative z-10 px-4 max-w-5xl text-center mt-28 md:mt-32">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -84,29 +84,20 @@ export function Hero() {
 
           <motion.div 
             variants={itemVariants}
-            className="inline-flex items-center gap-3 bg-navy/40 backdrop-blur-md px-6 py-3 rounded-full border border-white/10 shadow-2xl"
+            className="inline-flex items-center gap-2 bg-navy/40 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10 shadow-xl"
           >
             <div className="flex text-gold">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-current" />
+                <Star key={i} className="w-3 h-3 fill-current" />
               ))}
             </div>
-            <span className="text-xs tracking-wider uppercase font-semibold text-limestone font-sans">
+            <span className="text-[10px] tracking-wider uppercase font-semibold text-limestone/90 font-sans">
               100% recommended &middot; 64 Google reviews
             </span>
           </motion.div>
         </motion.div>
       </div>
 
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-limestone/50"
-      >
-        <span className="text-[10px] uppercase tracking-[0.3em] font-semibold mb-4">Scroll</span>
-        <div className="w-px h-16 bg-gradient-to-b from-current to-transparent"></div>
-      </motion.div>
     </section>
   );
 }
